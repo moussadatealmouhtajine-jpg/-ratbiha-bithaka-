@@ -1,56 +1,469 @@
-ملجأ الحيوانات
-حيوانات 2048
-النتيجة
-0
-أفضل نتيجة
-0
-افتح الهدية وابدأ — ثم اسحب أو استخدم الأسهم.
 
-🔊
-↻ إعادة البدء
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#10251d">
+<title>ملجأ الحيوانات - حيوانات 2048</title>
 
+<style>
+* { box-sizing: border-box; }
 
+body {
+  margin: 0;
+  padding: 18px 12px 35px;
+  background: #10251d;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
 
-▲
-◀
-▼
-▶
-سلم الحيوانات
-إخفاء
-🐣
-كتكوت
-2
-🐰
-أرنب
-4
-🐱
-قطة
-8
-🐶
-كلب
-16
-🐹
-هامستر
-32
-🐼
-باندا
-64
-🦊
-ثعلب
-128
-🐨
-كوالا
-256
-🦁
-أسد
-512
-🐯
-نمر
-1024
-🐉
-تنين
-2048
-🦄
-وحيد القرن
-4096
-اسحب على البلاطات أو استخدم مفاتيح الأسهم — في المعاينة انقر اللوحة أولاً ثم استخدم الأسهم.
+.container {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+}
+
+h1 {
+  margin: 10px 0 5px;
+  color: #ffe6a3;
+  font-size: 29px;
+}
+
+.subtitle {
+  color: #b8d5c3;
+  margin-bottom: 20px;
+}
+
+.scores {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.score-box {
+  flex: 1;
+  padding: 12px 5px;
+  background: #234333;
+  border-radius: 13px;
+  border: 1px solid #52745d;
+}
+
+.score-box span {
+  display: block;
+  color: #c6dfca;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.score-box strong {
+  font-size: 23px;
+  color: #ffe6a3;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start {
+  width: 100%;
+  background: #e8b94f;
+  color: #30230b;
+  margin-bottom: 12px;
+}
+
+.tools {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tools button {
+  background: #294c39;
+  color: white;
+  border: 1px solid #52745d;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 7px;
+  background: #31533e;
+  border: 2px solid #6b906e;
+  border-radius: 17px;
+  touch-action: none;
+  user-select: none;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 11px;
+  background: #1c3829;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cell.filled {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.10);
+}
+
+.animal {
+  font-size: clamp(25px, 8vw, 43px);
+  line-height: 1.1;
+}
+
+.value {
+  font-size: clamp(11px, 3.5vw, 16px);
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+.animal-name {
+  font-size: clamp(9px, 2.7vw, 12px);
+  margin-top: 2px;
+}
+
+.directions {
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  justify-content: center;
+  gap: 7px;
+  margin: 18px auto;
+  direction: ltr;
+}
+
+.directions button {
+  background: #e5bd62;
+  color: #273b2c;
+  font-size: 22px;
+  padding: 10px;
+}
+
+.directions .empty {
+  visibility: hidden;
+}
+
+.shelf {
+  margin-top: 22px;
+  padding: 15px;
+  background: #1b3929;
+  border: 1px solid #52745d;
+  border-radius: 14px;
+}
+
+.shelf h2 {
+  color: #ffe6a3;
+  font-size: 20px;
+}
+
+.pet-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.pet-item {
+  padding: 9px 3px;
+  background: #294c39;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.pet-item .emoji {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.pet-item b {
+  display: block;
+  margin-top: 4px;
+  color: #ffe6a3;
+}
+
+.hint {
+  color: #b8d5c3;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+#message {
+  min-height: 25px;
+  color: #ffe6a3;
+  font-weight: bold;
+  margin: 12px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>🐾 ملجأ الحيوانات</h1>
+  <div class="subtitle">حيوانات 2048</div>
+
+  <div class="scores">
+    <div class="score-box">
+      <span>النتيجة</span>
+      <strong id="score">0</strong>
+    </div>
+    <div class="score-box">
+      <span>أفضل نتيجة</span>
+      <strong id="best">0</strong>
+    </div>
+  </div>
+
+  <button class="start" id="startBtn">🎁 افتح الهدية وابدأ</button>
+
+  <div class="tools">
+    <button id="soundBtn">🔊 الصوت</button>
+    <button id="restartBtn">↻ إعادة البدء</button>
+  </div>
+
+  <div id="message">افتح الهدية وابدأ — ثم اسحب أو استخدم الأسهم.</div>
+
+  <div class="board" id="board"></div>
+
+  <div class="directions">
+    <span class="empty"></span>
+    <button data-dir="0">▲</button>
+    <span class="empty"></span>
+
+    <button data-dir="3">◀</button>
+    <span class="empty"></span>
+    <button data-dir="1">▶</button>
+
+    <span class="empty"></span>
+    <button data-dir="2">▼</button>
+    <span class="empty"></span>
+  </div>
+
+  <section class="shelf">
+    <h2>🐾 سلم الحيوانات</h2>
+    <button id="shelfBtn">إخفاء</button>
+    <div class="pet-list" id="petList"></div>
+  </section>
+
+  <div class="hint">
+    اسحب على البلاطات أو استخدم مفاتيح الأسهم.
+    <br>
+    اجمع حيوانين متشابهين لتحصل على الحيوان التالي!
+  </div>
+
+</div>
+
+<script src="pet2048_core.js"></script>
+
+<script>
+var board = emptyBoard();
+var score = 0;
+var best = 0;
+var started = false;
+var soundOn = true;
+var finished = false;
+
+try {
+  best = Number(localStorage.getItem("pet2048_best")) || 0;
+} catch(e) {}
+
+document.getElementById("best").textContent = best;
+
+function drawBoard() {
+  var area = document.getElementById("board");
+  area.innerHTML = "";
+
+  for (var r = 0; r < N; r++) {
+    for (var c = 0; c < N; c++) {
+      var v = board[r][c];
+      var cell = document.createElement("div");
+      cell.className = "cell";
+
+      if (v) {
+        var pet = petOf(v);
+        cell.className += " filled";
+        cell.style.setProperty("--bg", pet.bg);
+        cell.style.setProperty("--ink", pet.ink);
+
+        var emoji = document.createElement("div");
+        emoji.className = "animal";
+        emoji.textContent = pet.e;
+
+        var value = document.createElement("div");
+        value.className = "value";
+        value.textContent = v;
+
+        var name = document.createElement("div");
+        name.className = "animal-name";
+        name.textContent = pet.ar;
+
+        cell.appendChild(emoji);
+        cell.appendChild(value);
+        cell.appendChild(name);
+      }
+
+      area.appendChild(cell);
+    }
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("best").textContent = best;
+}
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+function startGame() {
+  board = emptyBoard();
+  score = 0;
+  started = true;
+  finished = false;
+
+  addRandomTile(board);
+  addRandomTile(board);
+
+  showMessage("🐣 بدأت المغامرة! اجمع الحيوانات.");
+  document.getElementById("startBtn").textContent = "🎁 لعبة جديدة";
+
+  drawBoard();
+}
+
+function playMove(dir) {
+  if (!started || finished) return;
+
+  var result = move(board, dir);
+
+  if (!result.moved) return;
+
+  score += result.gained;
+
+  if (score > best) {
+    best = score;
+    try {
+      localStorage.setItem("pet2048_best", best);
+    } catch(e) {}
+  }
+
+  if (soundOn) playSound();
+
+  if (result.won) {
+    showMessage("🎉 رائع! وصلت إلى التنين 2048!");
+  } else if (result.over) {
+    showMessage("انتهت اللعبة! ابدأ من جديد.");
+    finished = true;
+  } else {
+    showMessage("أحسنت! واصل جمع الحيوانات.");
+  }
+
+  drawBoard();
+}
+
+function playSound() {
+  try {
+    var AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+
+    var audio = new AudioContext();
+    var oscillator = audio.createOscillator();
+    var gain = audio.createGain();
+
+    oscillator.frequency.value = 520;
+    gain.gain.value = 0.05;
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.08);
+    oscillator.onended = function() { audio.close(); };
+  } catch(e) {}
+}
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("restartBtn").addEventListener("click", startGame);
+
+document.getElementById("soundBtn").addEventListener("click", function() {
+  soundOn = !soundOn;
+  this.textContent = soundOn ? "🔊 الصوت" : "🔇 الصوت";
+});
+
+document.querySelectorAll("[data-dir]").forEach(function(button) {
+  button.addEventListener("click", function() {
+    playMove(Number(this.dataset.dir));
+  });
+});
+
+document.getElementById("shelfBtn").addEventListener("click", function() {
+  var list = document.getElementById("petList");
+  var hidden = list.style.display === "none";
+  list.style.display = hidden ? "grid" : "none";
+  this.textContent = hidden ? "إخفاء" : "إظهار";
+});
+
+Pets.forEach(function(pet) {
+  var item = document.createElement("div");
+  item.className = "pet-item";
+  item.innerHTML =
+    '<span class="emoji">' + pet.e + '</span>' +
+    pet.ar + '<b>' + pet.v + '</b>';
+  document.getElementById("petList").appendChild(item);
+});
+
+document.addEventListener("keydown", function(e) {
+  var keys = {
+    ArrowUp: 0,
+    ArrowRight: 1,
+    ArrowDown: 2,
+    ArrowLeft: 3
+  };
+
+  if (keys[e.key] !== undefined) {
+    e.preventDefault();
+    playMove(keys[e.key]);
+  }
+});
+
+var touchStartX = 0;
+var touchStartY = 0;
+var gameBoard = document.getElementById("board");
+
+gameBoard.addEventListener("touchstart", function(e) {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, {passive: true});
+
+gameBoard.addEventListener("touchend", function(e) {
+  var dx = e.changedTouches[0].clientX - touchStartX;
+  var dy = e.changedTouches[0].clientY - touchStartY;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return;
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    playMove(dx > 0 ? 1 : 3);
+  } else {
+    playMove(dy > 0 ? 2 : 0);
+  }
+}, {passive: true});
+
+drawBoard();
+</script>
+</body>
+</html>
