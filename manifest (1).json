@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "rtl",
+  "display": "standalone",
+  "name": "ملجأ الحيوانات",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "حيوانات 2048",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "لعبة حيوانات 2048، ادمج الحيوانات واكتشف حيوانات جديدة واجمع أعلى نتيجة في مغامرة ممتعة.",
+  "lang": "ar"
+}
